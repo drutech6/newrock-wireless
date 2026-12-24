@@ -13,17 +13,19 @@ window.SITE_CONFIG = {
   /* ---- Store basics ---- */
   storeName:        "NewRockWireless",
   currency:         "USD",
-  taxRate:          0.0875,        // 8.75% sales tax
+  taxRate:          0.08875,        // 8.875% sales tax
   shippingOriginal: 12.00,         // shown struck-through; shipping is FREE
   supportEmail:     "newrockwirelessusa@gmail.com",
 
-  /* ---- PayPal (PRIMARY payment method) ----
-     1. Go to https://developer.paypal.com/dashboard/applications
-     2. Create an app → copy the Client ID.
-     3. Paste it below. mode: "sandbox" for testing, "live" for real money. */
+  /* ---- PayPal (PRIMARY payment method)
+     Client ID taken from the original newrock-wireless1 site
+     (_includes/head.html). The SDK is loaded automatically by
+     index.html; the cart page renders all payment buttons
+     (PayPal, Venmo, Pay Later, Debit/Credit Card) via
+     paypal.Buttons + the PayPal Messages component. */
   paypal: {
-    clientId: "REPLACE_ME_PAYPAL_CLIENT_ID",
-    mode:     "sandbox"            // "sandbox" | "live"
+    clientId: "ASN7PKGXRcDaxWEUQ9beftaFfpVjBSSwjrD441s3SX9O4FraiGhzd5Z0kO-dFpovPJre9YSnzuZpHhd4",
+    mode:     "live"             // "sandbox" | "live"
   },
 
   /* ---- Venmo ----

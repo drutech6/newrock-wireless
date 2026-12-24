@@ -164,7 +164,7 @@ label on the primary button), with the security note and free-shipping highlight
 
 ## Other settings (`js/config.js`)
 
-* `taxRate` — sales tax (default `0.0875` = 8.75%).
+* `taxRate` — sales tax (default `0.08875` = 8.875%).
 * `shippingOriginal` — the struck-through shipping price (shipping is FREE).
 * `supportEmail`, `contactEndpoint` — contact page wiring (Formspree/Getform/Basin
   endpoint, or leave as-is for demo confirmation).
@@ -175,7 +175,7 @@ label on the primary button), with the security note and free-shipping highlight
 * Sticky header with live cart count; cart icon **opens on hover** with the
   custom close rules (mouse-out closes; enter-then-out closes on next exit).
 * Cart survives refresh (localStorage), color-aware line items, quantity
-  controls, subtotal → 8.75% tax → **FREE** shipping (pulsing badge) → total.
+  controls, subtotal → 8.875% tax → **FREE** shipping (pulsing badge) → total.
 * **607 products, 24 per page (6 rows deep on desktop)**, 4-across grid
   (responsive down to 1 column), `prev 1 2 3 … next` pagination above the footer.
 * Search + sort dropdown (price high/low, name, ID, category) above the grid.

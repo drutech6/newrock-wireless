@@ -42,6 +42,12 @@ const variantPrice = (p, color) => {
   if (v && typeof v.price === 'number') return v.price;
   return p ? p.price : 0;
 };
+/* Each variant can carry its own id (e.g. NR0004a vs NR0004b).
+   The displayed ID always follows the selected color/feature. */
+const variantId = (p, color) => {
+  const v = variantOf(p, color);
+  return (v && v.id) ? v.id : (p ? p.id : '');
+};
 const minVariantPrice = p => {
   const vs = variantsOf(p);
   if (!vs.length) return p ? p.price : 0;
@@ -243,7 +249,7 @@ function renderProducts() {
       <div class="product-body">
         <span class="product-cat">${esc(p.category || '')}</span>
         <h3 class="product-name"><a href="#/product/${encodeURIComponent(p.id)}">${esc(p.name)}</a></h3>
-        <span class="product-sku">ID: ${esc(p.id)}${vs.length > 1 ? ` · ${vs.length} colors` : ''}</span>
+        <span class="product-sku" data-card-sku="${esc(p.id)}">ID: ${esc(variantId(p, sel))}${vs.length > 1 ? ` · ${vs.length} colors` : ''}</span>
         ${swatchHtml(p, sel)}
         <div class="product-row">
           <span class="product-price" data-card-price="${esc(p.id)}">${money(price)}</span>
@@ -269,6 +275,13 @@ function selectCardVariant(id, color) {
   if (img) img.src = variantImage(p, color);
   const price = card.querySelector(`[data-card-price="${CSS.escape(id)}"]`);
   if (price) price.textContent = money(variantPrice(p, color));
+  // The displayed ID follows the selected color/feature (variants carry
+  // their own ids, e.g. NR0004a vs NR0004b).
+  const sku = card.querySelector('[data-card-sku]');
+  if (sku) {
+    const vs = variantsOf(p);
+    sku.textContent = 'ID: ' + variantId(p, color) + (vs.length > 1 ? ` · ${vs.length} colors` : '');
+  }
   const add = card.querySelector('[data-add]');
   if (add) add.dataset.color = color || '';
   card.querySelectorAll('.swatch[data-swatch]').forEach(sw => {
@@ -280,13 +293,39 @@ function selectCardVariant(id, color) {
 
 function renderPagination(pages) {
   if (pages <= 1) { pagination.innerHTML = ''; return; }
-  let html = `<button class="page-btn" data-page="${state.page - 1}" ${state.page === 1 ? 'disabled' : ''} aria-label="Previous page">
-    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg> Prev</button>`;
-  for (let i = 1; i <= pages; i++) {
-    html += `<button class="page-btn ${i === state.page ? 'current' : ''}" data-page="${i}" aria-label="Page ${i}" ${i === state.page ? 'aria-current="page"' : ''}>${i}</button>`;
+  const cur = state.page;
+  const prevIcon = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>';
+  const nextIcon = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>';
+  let html = `<button class="page-btn" data-page="${cur - 1}" ${cur === 1 ? 'disabled' : ''} aria-label="Previous page">${prevIcon} Prev</button>`;
+
+  /* Numbered pager: "< Prev  1 2 3 4 5 ... xx  Next >"
+     - up to 5 page numbers visible at a time
+     - the visible window slides with every Prev/Next click
+     - when the total exceeds 5 pages, an ellipsis + the last page
+       number is appended (plus a "1 ..." jump-back once the window
+       has slid past the first page). */
+  let nums = [];
+  if (pages <= 5) {
+    for (let i = 1; i <= pages; i++) nums.push(i);
+  } else {
+    const start = Math.min(Math.max(cur - 2, 1), pages - 4);
+    for (let i = start; i < start + 5; i++) nums.push(i);
   }
-  html += `<button class="page-btn" data-page="${state.page + 1}" ${state.page === pages ? 'disabled' : ''} aria-label="Next page">Next
-    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>`;
+  const first = nums[0];
+  const last = nums[nums.length - 1];
+  if (pages > 5 && first > 1) {
+    html += `<button class="page-btn" data-page="1" aria-label="Go to page 1">1</button>`;
+    if (first > 2) html += `<span class="page-gap" aria-hidden="true">&hellip;</span>`;
+  }
+  for (const n of nums) {
+    html += `<button class="page-btn ${n === cur ? 'current' : ''}" data-page="${n}" aria-label="Page ${n}" ${n === cur ? 'aria-current="page"' : ''}>${n}</button>`;
+  }
+  if (pages > 5 && last < pages) {
+    html += `<span class="page-gap" aria-hidden="true">&hellip;</span>`;
+    html += `<button class="page-btn" data-page="${pages}" aria-label="Go to last page, page ${pages}">${pages}</button>`;
+  }
+
+  html += `<button class="page-btn" data-page="${cur + 1}" ${cur === pages ? 'disabled' : ''} aria-label="Next page">Next ${nextIcon}</button>`;
   pagination.innerHTML = html;
 }
 
@@ -371,7 +410,7 @@ function renderCart() {
       <a href="#/product/${encodeURIComponent(p.id)}" title="View ${esc(p.name)}"><img src="${esc(variantImage(p, color))}" alt="${esc(p.name)}"></a>
       <div>
         <a class="ci-name" href="#/product/${encodeURIComponent(p.id)}">${esc(p.name)}</a>
-        <span class="ci-id">${esc(p.id)}</span>
+        <span class="ci-id">${esc(variantId(p, color))}</span>
         ${chip}
         <div class="ci-controls">
           <span class="ci-qty">
@@ -388,9 +427,9 @@ function renderCart() {
     </div>`;
   }).join('');
 
-  // Totals — subtotal, FREE shipping (highlighted), 8.75% tax
+  // Totals — subtotal, FREE shipping (highlighted), 8.875% tax
   const sub = cartSubtotal();
-  const taxRate = typeof CFG.taxRate === 'number' ? CFG.taxRate : 0.0875;
+  const taxRate = typeof CFG.taxRate === 'number' ? CFG.taxRate : 0.08875;
   const tax = Math.round(sub * taxRate * 100) / 100;   // round to whole cents
   $('#totals-subtotal').textContent = money(sub);
   $('#totals-tax').textContent = money(tax);
@@ -501,7 +540,7 @@ function refreshFullCart() { if (fullCartActive()) renderFullCart(); }
 
 function cartTotals() {
   const sub = cartSubtotal();
-  const taxRate = typeof CFG.taxRate === 'number' ? CFG.taxRate : 0.0875;
+  const taxRate = typeof CFG.taxRate === 'number' ? CFG.taxRate : 0.08875;
   const tax = Math.round(sub * taxRate * 100) / 100;   // round to whole cents
   return { sub, tax, total: sub + tax, taxRate };
 }
@@ -525,8 +564,7 @@ function renderFullCart() {
   }
 
   const { sub, tax, total, taxRate } = cartTotals();
-  const pct = String(+(taxRate * 100).toFixed(2));        // e.g. 8.75
-  const mo = (total / 4).toFixed(2);                      // PayPal Pay-in-4 installment
+  const pct = String(+(taxRate * 100).toFixed(2));        // e.g. 8.875
 
   const rows = cart.map(line => {
     const p = findProduct(line.id);
@@ -576,20 +614,29 @@ function renderFullCart() {
             <div class="os-row"><span>Tax (${pct}%):</span><span>${money(tax)}</span></div>
           </div>
           <div class="os-total"><span>Order Total:</span><span>${money(total)}</span></div>
-          <p class="os-paypal-msg">As low as $${mo}/mo with PayPal. <a href="https://www.paypal.com/us/webapps/mpp/pay-in-4" target="_blank" rel="noopener">Learn more</a></p>
+          <!-- Automatic "pay later" offers — generated by the PayPal Messages
+               component (same markup as newrock-wireless1/_layouts/default.html).
+               Re-rendered with the fresh total on every cart change, so the
+               offers refresh automatically. -->
+          <div id="paypal-paylater-message" class="paypal-messaging"></div>
+          <div
+              data-pp-message
+              data-pp-style-layout="text"
+              data-pp-style-logo-type="inline"
+              data-pp-style-text-color="black"
+              data-pp-amount="${total.toFixed(2)}"
+              data-pp-language="">
+          </div>
         </div>
 
         <div class="secure-checkout-box card-surface">
           <p>Secure Checkout With PayPal, Debit Or Credit Card</p>
         </div>
 
-        <div class="full-pay-buttons">
-          <button class="pay-btn pay-paypal-full" data-provider="paypal" type="button">${FC_PAYPAL_LOGO}<span>PayPal</span></button>
-          <button class="pay-btn pay-venmo-full" data-provider="venmo" type="button">${FC_VENMO_LOGO}<span>Venmo</span></button>
-          <button class="pay-btn pay-paypal-full" data-provider="paypal" type="button">${FC_PAYPAL_LOGO}<span>Pay Later</span></button>
-          <button class="pay-btn pay-card-full" data-provider="card" type="button">${FC_CARD_LOGO}<span>Debit or Credit Card</span></button>
-          <p class="powered-by">Powered by <a href="https://www.paypal.com" target="_blank" rel="noopener">PayPal</a></p>
-        </div>
+        <!-- All payment buttons (PayPal, Venmo, Pay Later, Debit/Credit Card)
+             are generated here by the PayPal SDK — see renderPayPal() below. -->
+        <div id="paypal-pay-in-4-container" class="mb-4"></div>
+        <div id="paypal-button-container" class="full-paypal-buttons"></div>
 
         <div class="ship-banner">
           <p><span aria-hidden="true">🚚</span> Free Shipping Nationwide - International Shipping Available</p>
@@ -597,6 +644,83 @@ function renderFullCart() {
         </div>
       </aside>
     </div>`;
+
+  renderPayPal(total);
+}
+
+/* ============================================================
+   PAYPAL BUTTONS — ported from newrock-wireless1
+   (_layouts/default.html renderPayPalSDK).
+   The PayPal JS SDK (loaded in index.html) generates ALL payment
+   buttons — PayPal, Venmo, Pay Later, Debit/Credit Card — inside
+   #paypal-button-container, using the current order total.
+   The "pay later" offer under the Order Total is the declarative
+   data-pp-message element above, refreshed on every re-render.
+   ============================================================ */
+let paypalRenderTimer = null;
+let paypalRenderAttempts = 0;
+
+function renderPayPal(orderTotal) {
+  clearTimeout(paypalRenderTimer);
+  paypalRenderAttempts = 0;
+  schedulePayPalRender(orderTotal);
+}
+
+function schedulePayPalRender(orderTotal) {
+  paypalRenderTimer = setTimeout(() => {
+    if (!fullCartActive()) return;                       // cart view left
+    const btnContainer = document.getElementById('paypal-button-container');
+    if (!btnContainer) return;
+
+    if (window.paypal && window.paypal.Buttons) {
+      // Re-render fresh buttons for the current total (same as the original:
+      // the container is cleared and re-created on every cart render).
+      btnContainer.innerHTML = '';
+      window.paypal.Buttons({
+        style: { layout: 'vertical', color: 'gold', label: 'paypal', height: 45 },
+        createOrder: (data, actions) => {
+          return actions.order.create({
+            purchase_units: [{
+              amount: {
+                value: orderTotal.toFixed(2),
+                currency_code: 'USD'
+              }
+            }]
+          });
+        },
+        onApprove: (data, actions) => {
+          return actions.order.capture().then(details => {
+            const name = (details.payer && details.payer.name && details.payer.name.given_name) || 'customer';
+            alert('Transaction completed by ' + name);
+            cart.length = 0;
+            saveCart();
+            renderCart();
+            updateBadge();
+            goSection('home');
+          });
+        },
+        onError: (err) => { console.error('PayPal buttons error:', err); }
+      }).render('#paypal-button-container');
+      return;
+    }
+
+    // Fallback (same as the original): if only the messages namespace loaded,
+    // render the Pay-in-4 messaging component instead.
+    if (window.PayPalSDK && window.PayPalSDK.Messages) {
+      const msgContainer = document.getElementById('paypal-pay-in-4-container');
+      if (msgContainer && !msgContainer.childElementCount) {
+        window.PayPalSDK.Messages({
+          amount: orderTotal.toFixed(2),
+          placement: 'payment'
+        }).render('#paypal-pay-in-4-container');
+      }
+      return;
+    }
+
+    // SDK not loaded yet — retry a few times before giving up.
+    if (++paypalRenderAttempts < 20) schedulePayPalRender(orderTotal);
+    else console.warn('PayPal SDK did not load; check js/config.js paypal.clientId.');
+  }, 100);
 }
 
 /* Full cart events (delegated — rows/buttons are rendered dynamically) */
@@ -689,7 +813,7 @@ function renderProductDetail(id) {
     <div class="pd-info">
       <span class="product-cat">${esc(p.category || '')}</span>
       <h1>${esc(p.name)}</h1>
-      <p class="pd-sku">ID: ${esc(p.id)}</p>
+      <p class="pd-sku" id="pd-sku">ID: ${esc(variantId(p, selColor))}</p>
       <p class="pd-price"><span id="pd-price-val">${money(variantPrice(p, selColor))}</span> <small>· free shipping · tax calculated at checkout</small></p>
 
       ${vs.length > 1 ? `
@@ -733,6 +857,8 @@ function renderProductDetail(id) {
         if (img) img.src = currentImage;
         const priceEl = $('#pd-price-val');
         if (priceEl) priceEl.textContent = money(variantPrice(p, selColor));
+        const skuEl = $('#pd-sku');
+        if (skuEl) skuEl.textContent = 'ID: ' + variantId(p, selColor);
         host.querySelectorAll('.swatch[data-swatch]').forEach(s2 => {
           const sel = s2.dataset.color === selColor;
           s2.classList.toggle('selected', sel);
@@ -866,7 +992,7 @@ function showSetupNotice(provider) {
 async function startCheckout(provider) {
   if (cart.length === 0) return;
   const sub = cartSubtotal();
-  const taxRate = typeof CFG.taxRate === 'number' ? CFG.taxRate : 0.0875;
+  const taxRate = typeof CFG.taxRate === 'number' ? CFG.taxRate : 0.08875;
   const total = sub + Math.round(sub * taxRate * 100) / 100;
 
   /* ---------- PayPal ---------- */
