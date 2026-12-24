@@ -66,7 +66,10 @@ const firstVariantColor = p => {
 const colorHex = name => (window.ColorRegistry ? ColorRegistry.get(name) : '#8A9B7C');
 
 /* ---------------- state ---------------- */
-const CART_KEY = 'newro…t_v1';
+const CART_KEY = 'newrock_cart_v1';
+// Legacy key: the original constant was corrupted to 'newro<ellipsis>t_v1'
+// (a Unicode ellipsis instead of "ck"). Existing carts live under that key.
+const CART_KEY_OLD = 'newro\u2026t_v1';
 let PAGE_SIZE = 8;                 // products per page (meta.perPage in products.json)
 
 let PRODUCTS = [];
@@ -78,9 +81,15 @@ let pointerInCart = false;         // for the cart hover-close logic
 
 function loadCart() {
   try {
-    const raw = JSON.parse(localStorage.getItem(CART_KEY));
-    if (!Array.isArray(raw)) return [];
-    return raw
+    let raw = localStorage.getItem(CART_KEY);
+    if (raw == null && localStorage.getItem(CART_KEY_OLD) != null) {
+      raw = localStorage.getItem(CART_KEY_OLD);   // one-time migration
+      localStorage.setItem(CART_KEY, raw);
+      localStorage.removeItem(CART_KEY_OLD);
+    }
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
       .filter(i => i && i.id && i.qty > 0)
       .map(i => ({ id: i.id, color: i.color || null, qty: i.qty }));
   } catch { return []; }
@@ -572,7 +581,7 @@ function renderFullCart() {
   }
 
   const { sub, tax, total, taxRate } = cartTotals();
-  const pct = String(+(taxRate * 100).toFixed(2));        // e.g. 8.875
+  const pct = String(+(taxRate * 100).toFixed(3));        // e.g. 8.875 (3 decimals — not rounded to 8.88)
 
   const rows = cart.map(line => {
     const p = findProduct(line.id);
@@ -1123,6 +1132,19 @@ function handleRoute() {
   // #/cart — full cart page (opens after "Add to cart")
   if (hash === '#/cart') {
     showView('cart');
+    // Page refresh on the cart URL: products.json may still be loading.
+    // Rendering now would show an empty cart and $0.00 totals because
+    // every line's product lookup fails — wait for the catalogue instead.
+    if (!PRODUCTS.length) {
+      fullCartEl.innerHTML =
+        '<div class="cart-full-empty card-surface">' +
+        '<h1>Your Shopping Cart</h1>' +
+        '<p class="cart-full-empty-sub">Loading your cart…</p></div>';
+      (PRODUCTS_READY || Promise.resolve()).then(() => {
+        if (location.hash === '#/cart') renderFullCart();  // user may have navigated away
+      });
+      return;
+    }
     renderFullCart();
     window.scrollTo({ top: 0 });
     return;
