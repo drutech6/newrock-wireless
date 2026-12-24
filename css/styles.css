@@ -386,7 +386,12 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1
   padding: .5rem; opacity: 0; pointer-events: none;
   transform: scale(.96); transition: opacity .14s ease, transform .14s ease;
 }
-.img-lightbox.visible { opacity: 1; pointer-events: auto; transform: scale(1); }
+.img-lightbox.visible { opacity: 1; transform: scale(1); }
+/* NOTE: the popup stays pointer-events:none even when visible — a large
+   landscape popup would otherwise cover the product image, steal the
+   mouseleave from #pd-media and make the hover preview flicker away.
+   With pointer-events:none the cursor "hovers through" the popup, so
+   the preview lives as long as the mouse is over the image area. */
 /* Width/height are set in px by lightboxFit() once the image loads. */
 .img-lightbox img { display: block; width: auto; height: auto;
   border-radius: calc(var(--radius) - 4px); }
