@@ -763,6 +763,24 @@ lightboxEl.innerHTML = '<img alt="">';
 document.body.appendChild(lightboxEl);
 const lightboxImg = lightboxEl.querySelector('img');
 let lightboxPinned = false;
+let lightboxLastX = 0, lightboxLastY = 0;
+
+/* Scale the IMAGE itself (not just the popup frame) to the largest
+   size that fits on screen: portrait photos grow to the full screen
+   height, wide photos to the full width. The popup shrink-wraps the
+   enlarged image, so there are no blank letterbox bands. */
+function lightboxFit() {
+  const im = lightboxImg;
+  if (!im.naturalWidth || !im.naturalHeight) return;
+  const margin = 28;   // 14px screen margin on each side
+  const chrome = 20;   // popup padding (.5rem x2) + borders
+  const scale = Math.min(
+    (window.innerHeight - margin - chrome) / im.naturalHeight,
+    (window.innerWidth  - margin - chrome) / im.naturalWidth
+  );
+  im.style.width  = Math.round(im.naturalWidth  * scale) + 'px';
+  im.style.height = Math.round(im.naturalHeight * scale) + 'px';
+}
 
 function lightboxPlace(x, y) {
   const pad = 14;
@@ -771,18 +789,23 @@ function lightboxPlace(x, y) {
   // Flip to the left of the cursor when it would run off the right edge.
   if (left + r.width  > window.innerWidth  - pad) left = x - r.width  - 24;
   left = Math.min(Math.max(pad, left), window.innerWidth - pad - r.width);
-  // The popup spans the full screen height, so it is always pinned
-  // vertically with a small margin top and bottom — regardless of
-  // where the cursor is or what the browser zoom level is.
+  // Center vertically; a full-height popup lands flush with the top
+  // and bottom margins automatically.
+  const top = Math.max(pad, (window.innerHeight - r.height) / 2);
   lightboxEl.style.left = left + 'px';
-  lightboxEl.style.top  = pad + 'px';
+  lightboxEl.style.top  = top + 'px';
 }
 function lightboxShow(src, x, y) {
-  // The new image may load with a different aspect ratio than the
-  // previous one — reposition once it has actually loaded so the
-  // popup is never placed partly off-screen (tall product photos).
-  lightboxImg.onload = () => { if (lightboxEl.classList.contains('visible')) lightboxPlace(x, y); };
+  lightboxLastX = x; lightboxLastY = y;
+  // The new image may load with different dimensions — fit and
+  // reposition once it has actually loaded.
+  lightboxImg.onload = () => {
+    if (!lightboxEl.classList.contains('visible')) return;
+    lightboxFit();
+    lightboxPlace(lightboxLastX, lightboxLastY);
+  };
   lightboxImg.src = src;
+  if (lightboxImg.complete && lightboxImg.naturalWidth) lightboxFit();
   lightboxEl.classList.add('visible');
   lightboxPlace(x, y);
 }
@@ -790,6 +813,14 @@ function lightboxHide() {
   lightboxPinned = false;
   lightboxEl.classList.remove('visible');
 }
+
+// Browser zoom / window resize changes the usable screen area —
+// re-scale the image so it always fills the screen as much as possible.
+window.addEventListener('resize', () => {
+  if (!lightboxEl.classList.contains('visible')) return;
+  lightboxFit();
+  lightboxPlace(lightboxLastX, lightboxLastY);
+});
 
 // Click anywhere outside the lightbox while pinned → close.
 // (Clicks on the lightbox itself or on the product image are handled

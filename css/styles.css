@@ -373,26 +373,23 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1
 .pd-media img { width: 100%; aspect-ratio: 4 / 3.2; object-fit: contain; padding: 1.7rem; }
 
 /* Image lightbox: hover preview / click-to-pin zoom popup.
-   The popup ALWAYS spans the full screen height (top/bottom margins
-   only), so even small/low-res product photos are enlarged to fill it
-   instead of showing at (or below) their on-page size. */
+   The image itself is scaled up (JS: lightboxFit) to the largest size
+   that fits the screen — full screen height for portrait photos, full
+   width for wide ones — and the popup shrink-wraps the enlarged image
+   tightly, so no blank letterbox bands are added around it. */
 .img-lightbox {
   position: fixed; left: 0; top: 0; z-index: 300;
-  width: min(44vw, 540px); max-width: calc(100vw - 28px);
-  height: calc(100vh - 28px);
-  height: calc(100dvh - 28px);
-  display: flex; align-items: center; justify-content: center;
+  width: max-content; height: max-content;
+  max-width: calc(100vw - 28px); max-height: calc(100dvh - 28px);
   background: var(--card); border: 1px solid var(--border);
   border-radius: var(--radius); box-shadow: 0 14px 44px rgba(20, 24, 20, .28);
   padding: .5rem; opacity: 0; pointer-events: none;
   transform: scale(.96); transition: opacity .14s ease, transform .14s ease;
 }
 .img-lightbox.visible { opacity: 1; pointer-events: auto; transform: scale(1); }
-/* Fill the full-height box; object-fit keeps the aspect ratio and
-   letterboxes inside the popup — never clipped, never shrunken. */
-.img-lightbox img { display: block; width: 100%; height: 100%; object-fit: contain;
+/* Width/height are set in px by lightboxFit() once the image loads. */
+.img-lightbox img { display: block; width: auto; height: auto;
   border-radius: calc(var(--radius) - 4px); }
-@media (max-width: 720px) { .img-lightbox { width: min(80vw, 420px); } }
 .pd-info .product-cat { margin-bottom: .4rem; display: block; }
 .pd-info h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin-bottom: .3rem; }
 .pd-sku { color: var(--muted); font-size: .8rem; letter-spacing: .06em; margin-bottom: .9rem; }
