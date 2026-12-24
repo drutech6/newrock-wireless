@@ -1,0 +1,5 @@
+# Dependencies & build artifacts — none needed.
+# This site is 100% static HTML/CSS/JS: no npm, no build step.
+# It runs as-is on GitHub Pages.
+.DS_Store
+Thumbs.db

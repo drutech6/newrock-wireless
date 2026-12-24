@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NewRockWireless — Your technology. Your wireless. Your choice. Unbeatable deals on smartphones, tablets, smartwatches, and accessories, nationwide.">
+<title>NewRockWireless — Your technology. Your wireless. Your choice.</title>
+
+<!-- Google Fonts: Playfair Display (headings) + Inter (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231E3A8A'/><circle cx='16' cy='24' r='2.1' fill='%23FB242B'/><path d='M11.5 19.5a6.4 6.4 0 0 1 9 0' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'/><path d='M8.2 15.8a11.1 11.1 0 0 1 15.6 0' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'/><path d='M5 12.2a15.7 15.7 0 0 1 22 0' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'/></svg>">
+</head>
+<body>
+
+<!-- ==================== STICKY HEADER ==================== -->
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a href="#home" class="logo" data-nav="home" aria-label="NewRockWireless home">
+      <svg class="logo-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1E3A8A"/><circle cx="16" cy="24" r="2.1" fill="#FB242B"/><path d="M11.5 19.5a6.4 6.4 0 0 1 9 0" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><path d="M8.2 15.8a11.1 11.1 0 0 1 15.6 0" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><path d="M5 12.2a15.7 15.7 0 0 1 22 0" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="logo-word">NewRockWireless</span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#home" data-nav="home">Home</a>
+      <div class="nav-item has-dropdown" id="shop-nav-item">
+        <a href="#products" data-nav="products" id="shop-cat-link" aria-haspopup="true">Shop Categories
+          <svg class="caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="nav-dropdown" id="shop-dropdown" aria-label="Shop by category"><!-- category links injected by app.js --></div>
+      </div>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#/contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="cart-btn" id="cart-btn" aria-label="Open cart" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9.8" cy="20.6" r="1.5"/>
+          <circle cx="17.6" cy="20.6" r="1.5"/>
+          <path d="M2 3.5h2.4L5.4 8"/>
+          <path d="M5.4 8h16.1l-2.2 9.9H8.4L5.4 8z"/>
+        </svg>
+        <span class="cart-badge" id="cart-badge" hidden>0</span>
+      </button>
+      <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ==================== VIEW: HOME ==================== -->
+  <section class="view" id="view-home">
+
+    <!-- Hero -->
+    <div class="hero" id="home">
+      <div class="hero-bg" style="background-image:url('assets/hero.jpg')"></div>
+      <div class="hero-content">
+        <p class="hero-kicker">NewRockWireless — nationwide wireless marketplace</p>
+        <h1>Your technology.<br><em>Your wireless. Your choice.</em></h1>
+        <p class="hero-sub">Unbeatable deals on smartphones, tablets, smartwatches, and accessories.<br class="hide-sm"> Free shipping on every order.</p>
+        <a href="#products" class="btn btn-light btn-lg" data-nav="products">Shop Now</a>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+
+    <!-- Products -->
+    <section class="section products-section" id="products">
+      <div class="container">
+        <div class="section-head">
+          <h2>The Collection</h2>
+          <p>New and preowned phones, tablets, wearables, and accessories — one store, nationwide coverage.</p>
+        </div>
+
+        <!-- Search + sort toolbar (top-right of the image grid) -->
+        <div class="shop-toolbar">
+          <div class="toolbar-info"><span id="result-count"></span></div>
+          <div class="toolbar-controls">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="search" id="search-input" placeholder="Search name, ID, color…" aria-label="Search products">
+            </div>
+            <select id="sort-select" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-desc">Price: Highest first</option>
+              <option value="price-asc">Price: Lowest first</option>
+              <option value="name-asc">Name: A → Z</option>
+              <option value="name-desc">Name: Z → A</option>
+              <option value="id-asc">ID: 0 → 9</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Active category filter chip (shown when a category is picked from the nav dropdown) -->
+        <div class="cat-chip-row" id="cat-chip-row" hidden>
+          <span class="cat-chip">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2a2 2 0 0 1-.6-1.4V4.8a1.8 1.8 0 0 1 1.8-1.8h7.2c.5 0 1 .2 1.4.6l7.4 7.4a2 2 0 0 1 0 2.4z"/><circle cx="7.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/></svg>
+            Category: <strong id="cat-chip-name"></strong>
+            <button id="cat-chip-clear" aria-label="Clear category filter" title="Clear category filter">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </span>
+        </div>
+
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <p class="no-results" id="no-results" hidden>No products match your search.</p>
+
+        <!-- Pagination: prev 1 2 3 next — sits just above the footer -->
+        <nav class="pagination" id="pagination" aria-label="Product pages"></nav>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why NewRockWireless</h2>
+          <p>Your technology, your wireless, your choice — and real people to help with both.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-card">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+            <h3>Nationwide coverage</h3>
+            <p>New and preowned devices with nationwide network coverage — inspected, unlocked, and ready to activate on arrival.</p>
+          </div>
+          <div class="about-card">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4-3-8-6.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 4.5-4 8-8 11z"/></svg>
+            <h3>Unbeatable deals</h3>
+            <p>Competitive pricing on smartphones, tablets, smartwatches, and accessories — new and preowned, all in one place.</p>
+          </div>
+          <div class="about-card">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <h3>Real support</h3>
+            <p>Email, phone, or in-store — real humans, no phone trees. A person who fixes the thing replies, fast.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ==================== VIEW: PRODUCT DETAILS ==================== -->
+  <section class="view" id="view-product" hidden>
+    <div class="container product-page">
+      <a href="#products" class="back-link" data-nav="products">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        Back to shop
+      </a>
+      <div class="product-detail" id="product-detail"><!-- rendered by app.js --></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW: CONTACT ==================== -->
+  <section class="view" id="view-contact" hidden>
+    <div class="container contact-page">
+      <div class="section-head">
+        <h2>Contact us</h2>
+        <p>Questions about an order, a product, or a repair? A person reads every message.</p>
+      </div>
+      <div class="contact-grid">
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="cf-name">Name</label>
+              <input type="text" id="cf-name" name="name" required autocomplete="name">
+            </div>
+            <div class="form-field">
+              <label for="cf-email">Email</label>
+              <input type="email" id="cf-email" name="email" required autocomplete="email">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="cf-subject">Subject</label>
+            <input type="text" id="cf-subject" name="subject" placeholder="Order #, product question, repair…">
+          </div>
+          <div class="form-field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="6" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="form-note" id="contact-note" hidden></p>
+        </form>
+        <aside class="contact-aside">
+          <div class="contact-card">
+            <h3>Email</h3>
+            <p id="contact-email">newrockwirelessusa@gmail.com</p>
+          </div>
+          <div class="contact-card">
+            <h3>Phone</h3>
+            <p>516-331-1730 · 855-948-3686</p>
+          </div>
+          <div class="contact-card">
+            <h3>Hours</h3>
+            <p>Monday–Friday, 9 AM – 8 PM EST<br>Weekends, 10 AM – 6 PM EST</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW: LEGAL (Privacy / Terms) ==================== -->
+  <section class="view" id="view-legal" hidden>
+    <div class="container legal-page">
+      <a href="#home" class="back-link" data-nav="home">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        Back home
+      </a>
+      <div id="legal-content"><!-- rendered by app.js --></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FULL CART PAGE — opens after "Add to cart"
+       (wording mirrors the reference storefront; Verdant styling)
+       ============================================================ -->
+  <section class="view" id="view-cart" hidden>
+    <div class="container cart-page-wrap">
+      <div id="cart-full"><!-- rendered by app.js --></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== CART DRAWER ==================== -->
+<div class="cart-overlay" id="cart-overlay" hidden></div>
+<aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="false" aria-label="Shopping cart" aria-hidden="true">
+  <div class="cart-head">
+    <h2>Your cart <span class="cart-head-count" id="cart-head-count"></span></h2>
+    <button class="cart-close" id="cart-close" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="cart-items" id="cart-items"><!-- rendered by app.js — 4 product images visible at a time, the rest scroll --></div>
+
+  <!-- "And N more items…" — shown just below the last visible image
+       when the cart holds more than 4 products -->
+  <p class="cart-more-note" id="cart-more-note" hidden></p>
+
+  <div class="cart-footer" id="cart-footer" hidden>
+    <div class="cart-totals">
+      <div class="totals-row"><span>Subtotal</span><span id="totals-subtotal">$0.00</span></div>
+      <div class="totals-row"><span>Shipping</span>
+        <span class="shipping-free">
+          <s id="totals-shipping-old">$12.00</s>
+          <strong class="free-badge">FREE</strong>
+        </span>
+      </div>
+      <div class="totals-row"><span>Sales tax (8.75%)</span><span id="totals-tax">$0.00</span></div>
+      <div class="totals-row totals-grand"><span>Total</span><span id="totals-grand">$0.00</span></div>
+    </div>
+
+    <button class="btn btn-primary view-cart-btn" id="view-full-cart">
+      View Full Cart &amp; Checkout
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</aside>
+
+<!-- ==================== CHECKOUT SETUP NOTICE (framework) ==================== -->
+<div class="modal-overlay" id="setup-overlay" hidden>
+  <div class="setup-modal" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+    <button class="modal-close" id="setup-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h3 id="setup-title">Checkout isn't wired up yet</h3>
+    <p id="setup-body"></p>
+    <p class="setup-hint">Repo owner: open <code>js/config.js</code> and replace the <code>REPLACE_ME</code> values. Full instructions in <code>README.md</code>.</p>
+    <button class="btn btn-primary" id="setup-ok">Got it</button>
+  </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="logo logo-light" data-nav="home">
+        <svg class="logo-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1E3A8A"/><circle cx="16" cy="24" r="2.1" fill="#FB242B"/><path d="M11.5 19.5a6.4 6.4 0 0 1 9 0" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><path d="M8.2 15.8a11.1 11.1 0 0 1 15.6 0" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><path d="M5 12.2a15.7 15.7 0 0 1 22 0" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="logo-word">NewRockWireless</span>
+      </a>
+      <p>Your technology. Your wireless. Your choice. A nationwide marketplace by 50StatesWirelessGroup LLC.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/profile.php?id=61582290237891" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a href="https://www.instagram.com/newrockwireless/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.pinterest.com/newrockwireless/" aria-label="Pinterest" title="Pinterest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.034-2.868.182-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.425 1.808-2.425.853 0 1.265.64 1.265 1.408 0 .858-.546 2.14-.827 3.329-.235.996.497 1.807 1.477 1.807 1.774 0 3.14-1.872 3.14-4.576 0-2.393-1.72-4.068-4.177-4.068-2.845 0-4.515 2.134-4.515 4.339 0 .859.331 1.781.745 2.281a.3.3 0 0 1 .069.288l-.278 1.133c-.044.183-.145.222-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.965-.527-2.291-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg></a>
+        <a href="https://linkedin.com/company/50stateswireless-llc?trk=public_post_follow-view-profile" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452z"/></svg></a>
+        <a href="https://x.com/NewRockwireless/" aria-label="X (Twitter)" title="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.7 3H21l-7.2 8.3L22.2 21h-6.6l-5.2-6.2L4.5 21H1.2l7.7-8.8L1.5 3h6.8l4.7 5.7L17.7 3zm-1.2 16h1.8L7.6 4.9H5.7L16.5 19z"/></svg></a>
+        <a href="https://youtube.com/@yourprofile" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M10.5 9.8l4.5 2.2-4.5 2.2z" fill="currentColor" stroke="none"/></svg></a>
+      
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#products" data-nav="products">All products</a>
+      <a href="#/contact">Order support</a>
+      <a href="#about">Why NewRockWireless</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#about" data-nav="about">About us</a>
+      <a href="#/contact">Contact</a>
+      <a href="#/privacy">Privacy policy</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#/terms">Terms of service</a>
+      <a href="#/shipping">Shipping policy</a>
+      <a href="#/store-policy">Store policy</a>
+      <a href="#/accessibility">Accessibility</a>
+      <a href="#/california-privacy">California residents</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>© <span id="footer-year">2026</span> NewRockWireless | All rights reserved. | Built with Red, White, &amp; Blue power.</p>
+      <p class="footer-legal-note">NewRockWireless is a marketplace operated by 50StatesWirelessGroup LLC. Product photography and specifications are property of their respective manufacturers. Payments are processed by PayPal, Venmo, and the store's card processor under their own terms.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/config.js"></script>
+<script src="js/colors.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
