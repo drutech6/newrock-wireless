@@ -14,6 +14,12 @@ const $  = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
 
 const money = n => '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+/* Recurring subscription services (internet, phone and wifi plans) are
+   billed every month, so their prices carry a billing suffix:
+   "/mo" on product cards and in the cart, "/month" on the details page. */
+const SUB_CATEGORIES = ['Internet Services', 'Phone Plans', 'WiFi Plans'];
+const isSubscription = p => !!(p && SUB_CATEGORIES.includes(p.category));
 const esc = s => String(s).replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -254,7 +260,7 @@ function renderProducts() {
         <span class="product-sku" data-card-sku="${esc(p.id)}">ID: ${esc(variantId(p, sel))}${vs.length > 1 ? ` · ${vs.length} colors` : ''}</span>
         ${swatchHtml(p, sel)}
         <div class="product-row">
-          <span class="product-price" data-card-price="${esc(p.id)}">${money(price)}</span>
+          <span class="product-price" data-card-price="${esc(p.id)}">${money(price)}${isSubscription(p) ? '/mo' : ''}</span>
           <button class="details-btn" data-details="${esc(p.id)}" type="button">Details</button>
         </div>
       </div>
@@ -276,7 +282,7 @@ function selectCardVariant(id, color) {
   const img = card.querySelector(`[data-card-img="${CSS.escape(id)}"]`);
   if (img) img.src = variantImage(p, color);
   const price = card.querySelector(`[data-card-price="${CSS.escape(id)}"]`);
-  if (price) price.textContent = money(variantPrice(p, color));
+  if (price) price.textContent = money(variantPrice(p, color)) + (isSubscription(p) ? '/mo' : '');
   // The displayed ID follows the selected color/feature (variants carry
   // their own ids, e.g. NR0004a vs NR0004b).
   const sku = card.querySelector('[data-card-sku]');
@@ -580,7 +586,7 @@ function renderFullCart() {
         <a href="#/product/${encodeURIComponent(p.id)}" title="View ${esc(p.name)}"><img src="${esc(variantImage(p, color))}" alt="${esc(p.name)}"></a>
         <div class="fc-item-info">
           <a class="fc-item-name" href="#/product/${encodeURIComponent(p.id)}">${esc(title)}</a>
-          <p class="fc-item-meta">${esc(p.category || '')} <span>${money(price)} each</span></p>
+          <p class="fc-item-meta">${esc(p.category || '')} <span>${isSubscription(p) ? money(price) + ' /mo' : money(price) + ' each'}</span></p>
         </div>
       </div>
       <div class="fc-item-right">
@@ -861,7 +867,7 @@ function renderProductDetail(id) {
       <span class="product-cat">${esc(p.category || '')}</span>
       <h1>${esc(p.name)}</h1>
       <p class="pd-sku" id="pd-sku">ID: ${esc(variantId(p, selColor))}</p>
-      <p class="pd-price"><span id="pd-price-val">${money(variantPrice(p, selColor))}</span> <small>· free shipping · tax calculated at checkout</small></p>
+      <p class="pd-price"><span id="pd-price-val">${money(variantPrice(p, selColor))}${isSubscription(p) ? '/month' : ''}</span> <small>· free shipping · tax calculated at checkout</small></p>
 
       ${vs.length > 1 ? `
       <div class="pd-variants">
@@ -903,7 +909,7 @@ function renderProductDetail(id) {
         const img = $('#pd-media img');
         if (img) img.src = currentImage;
         const priceEl = $('#pd-price-val');
-        if (priceEl) priceEl.textContent = money(variantPrice(p, selColor));
+        if (priceEl) priceEl.textContent = money(variantPrice(p, selColor)) + (isSubscription(p) ? '/month' : '');
         const skuEl = $('#pd-sku');
         if (skuEl) skuEl.textContent = 'ID: ' + variantId(p, selColor);
         host.querySelectorAll('.swatch[data-swatch]').forEach(s2 => {
