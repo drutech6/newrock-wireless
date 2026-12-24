@@ -774,6 +774,10 @@ function lightboxPlace(x, y) {
   lightboxEl.style.top  = Math.max(pad, top)  + 'px';
 }
 function lightboxShow(src, x, y) {
+  // The new image may load with a different aspect ratio than the
+  // previous one — reposition once it has actually loaded so the
+  // popup is never placed partly off-screen (tall product photos).
+  lightboxImg.onload = () => { if (lightboxEl.classList.contains('visible')) lightboxPlace(x, y); };
   lightboxImg.src = src;
   lightboxEl.classList.add('visible');
   lightboxPlace(x, y);

@@ -376,13 +376,20 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1
 .img-lightbox {
   position: fixed; left: 0; top: 0; z-index: 300;
   width: min(44vw, 540px); max-width: calc(100vw - 28px);
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - 28px);
   background: var(--card); border: 1px solid var(--border);
   border-radius: var(--radius); box-shadow: 0 14px 44px rgba(20, 24, 20, .28);
   padding: .5rem; opacity: 0; pointer-events: none;
   transform: scale(.96); transition: opacity .14s ease, transform .14s ease;
 }
 .img-lightbox.visible { opacity: 1; pointer-events: auto; transform: scale(1); }
-.img-lightbox img { display: block; width: 100%; height: auto; border-radius: calc(var(--radius) - 4px); }
+/* width:auto + max-height so tall product images shrink to fit the
+   screen instead of having their lower part cut off; max-width keeps
+   wide images filling the box. */
+.img-lightbox img { display: block; width: auto; max-width: 100%; height: auto;
+  max-height: calc(100vh - 44px); max-height: calc(100dvh - 44px);
+  margin-inline: auto; border-radius: calc(var(--radius) - 4px); }
 @media (max-width: 720px) { .img-lightbox { width: min(80vw, 420px); } }
 .pd-info .product-cat { margin-bottom: .4rem; display: block; }
 .pd-info h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin-bottom: .3rem; }
