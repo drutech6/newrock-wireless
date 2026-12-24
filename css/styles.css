@@ -680,10 +680,10 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1
 .footer-col a { display: block; font-size: .88rem; color: #9AA098; padding: .25rem 0; transition: color .15s; }
 .footer-col a:hover { color: var(--sage-light); }
 .footer-bottom { border-top: 1px solid #2E342E; padding: 1.2rem 0; }
-/* Horizontal rule, then the legal block right-aligned beneath it */
-.footer-bottom-inner { display: grid; gap: .4rem; justify-items: end; text-align: right; }
+/* Horizontal rule, then the legal block left-aligned beneath it */
+.footer-bottom-inner { display: grid; gap: .4rem; justify-items: start; text-align: left; }
 .footer-bottom p { font-size: .78rem; color: #82887F; }
-.footer-legal-note { max-width: 80ch; margin-left: auto; }
+.footer-legal-note { max-width: 80ch; margin-right: auto; }
 
 /* ---------- Toast ---------- */
 .toast {

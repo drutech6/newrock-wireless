@@ -64,6 +64,8 @@ const CART_KEY = 'newro…t_v1';
 let PAGE_SIZE = 8;                 // products per page (meta.perPage in products.json)
 
 let PRODUCTS = [];
+let PRODUCTS_READY = null;   // promise from loadProducts(); used to re-render
+                             // product routes hit by a page refresh mid-load
 let cart = loadCart();             // [{id, color, qty}, ...]
 let state = { page: 1, sort: 'featured', query: '', category: null, selected: {} };
 let pointerInCart = false;         // for the cart hover-close logic
@@ -794,6 +796,12 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') lightboxHide
 /* ============================================================
    PRODUCT DETAIL VIEW — with color/feature variants
    ============================================================ */
+/* Small placeholder while the catalogue finishes loading after a
+   page refresh on a product URL (products.json is fetched async). */
+function host_setLoading(host) {
+  if (host) host.innerHTML = '<p class="no-results">Loading product…</p>';
+}
+
 function renderProductDetail(id) {
   const p = findProduct(id);
   const host = $('#product-detail');
@@ -1078,6 +1086,16 @@ function handleRoute() {
   if (hash.startsWith('#/product/')) {
     const id = decodeURIComponent(hash.slice('#/product/'.length));
     showView('product');
+    // Page refresh on a product URL: the catalogue may still be loading.
+    // Show a placeholder and re-render once products.json has arrived,
+    // instead of wrongly reporting "Product not found".
+    if (!PRODUCTS.length) {
+      host_setLoading($('#product-detail'));
+      (PRODUCTS_READY || Promise.resolve()).then(() => {
+        if (location.hash === hash) renderProductDetail(id);  // user may have navigated away
+      });
+      return;
+    }
     renderProductDetail(id);
     window.scrollTo({ top: 0 });
     return;
@@ -1208,6 +1226,6 @@ function showToast(html) {
 
   updateBadge();
   renderCart();
-  loadProducts();
+  PRODUCTS_READY = loadProducts();
   handleRoute();
 })();
