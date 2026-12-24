@@ -260,7 +260,7 @@ function renderProducts() {
         <span class="product-sku" data-card-sku="${esc(p.id)}">ID: ${esc(variantId(p, sel))}${vs.length > 1 ? ` · ${vs.length} colors` : ''}</span>
         ${swatchHtml(p, sel)}
         <div class="product-row">
-          <span class="product-price" data-card-price="${esc(p.id)}">${money(price)}${isSubscription(p) ? '/mo' : ''}</span>
+          <span class="product-price" data-card-price="${esc(p.id)}">${money(price)}${isSubscription(p) ? '<span class="price-suffix">/mo</span>' : ''}</span>
           <button class="details-btn" data-details="${esc(p.id)}" type="button">Details</button>
         </div>
       </div>
@@ -282,7 +282,7 @@ function selectCardVariant(id, color) {
   const img = card.querySelector(`[data-card-img="${CSS.escape(id)}"]`);
   if (img) img.src = variantImage(p, color);
   const price = card.querySelector(`[data-card-price="${CSS.escape(id)}"]`);
-  if (price) price.textContent = money(variantPrice(p, color)) + (isSubscription(p) ? '/mo' : '');
+  if (price) price.innerHTML = money(variantPrice(p, color)) + (isSubscription(p) ? '<span class="price-suffix">/mo</span>' : '');
   // The displayed ID follows the selected color/feature (variants carry
   // their own ids, e.g. NR0004a vs NR0004b).
   const sku = card.querySelector('[data-card-sku]');
@@ -867,7 +867,7 @@ function renderProductDetail(id) {
       <span class="product-cat">${esc(p.category || '')}</span>
       <h1>${esc(p.name)}</h1>
       <p class="pd-sku" id="pd-sku">ID: ${esc(variantId(p, selColor))}</p>
-      <p class="pd-price"><span id="pd-price-val">${money(variantPrice(p, selColor))}${isSubscription(p) ? '/month' : ''}</span> <small>· free shipping · tax calculated at checkout</small></p>
+      <p class="pd-price"><span id="pd-price-val">${money(variantPrice(p, selColor))}${isSubscription(p) ? '<span class="price-suffix">/month</span>' : ''}</span> <small>· free shipping · tax calculated at checkout</small></p>
 
       ${vs.length > 1 ? `
       <div class="pd-variants">
@@ -909,7 +909,7 @@ function renderProductDetail(id) {
         const img = $('#pd-media img');
         if (img) img.src = currentImage;
         const priceEl = $('#pd-price-val');
-        if (priceEl) priceEl.textContent = money(variantPrice(p, selColor)) + (isSubscription(p) ? '/month' : '');
+        if (priceEl) priceEl.innerHTML = money(variantPrice(p, selColor)) + (isSubscription(p) ? '<span class="price-suffix">/month</span>' : '');
         const skuEl = $('#pd-sku');
         if (skuEl) skuEl.textContent = 'ID: ' + variantId(p, selColor);
         host.querySelectorAll('.swatch[data-swatch]').forEach(s2 => {

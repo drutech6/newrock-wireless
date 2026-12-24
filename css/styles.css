@@ -290,6 +290,12 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1
 .product-sku { font-size: .72rem; color: var(--muted); letter-spacing: .05em; }
 .product-row { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: .5rem; }
 .product-price { font-weight: 700; font-size: 1.02rem; }
+/* The "/mo" and "/month" billing suffixes use the product-ID font
+   (same size + letter-spacing as .product-sku / .pd-sku) at regular
+   weight — not bold like the price itself. */
+.price-suffix { font-weight: 400; letter-spacing: .05em; }
+.product-card .price-suffix { font-size: .72rem; }
+.pd-price .price-suffix { font-size: .8rem; letter-spacing: .06em; }
 
 /* ---------- Color / feature variant swatches ---------- */
 .swatches { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .15rem; }
