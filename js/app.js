@@ -767,11 +767,15 @@ let lightboxPinned = false;
 function lightboxPlace(x, y) {
   const pad = 14;
   const r = lightboxEl.getBoundingClientRect();
-  let left = x + 24, top = y + 24;
+  let left = x + 24;
+  // Flip to the left of the cursor when it would run off the right edge.
   if (left + r.width  > window.innerWidth  - pad) left = x - r.width  - 24;
-  if (top  + r.height > window.innerHeight - pad) top  = y - r.height - 24;
-  lightboxEl.style.left = Math.max(pad, left) + 'px';
-  lightboxEl.style.top  = Math.max(pad, top)  + 'px';
+  left = Math.min(Math.max(pad, left), window.innerWidth - pad - r.width);
+  // The popup spans the full screen height, so it is always pinned
+  // vertically with a small margin top and bottom — regardless of
+  // where the cursor is or what the browser zoom level is.
+  lightboxEl.style.left = left + 'px';
+  lightboxEl.style.top  = pad + 'px';
 }
 function lightboxShow(src, x, y) {
   // The new image may load with a different aspect ratio than the
